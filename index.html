@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Smitee 💖</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Floating hearts background (filled by js/hearts.js) -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+ <!-- Background Music -->
+<audio id="bg-music" loop preload="none">
+    <source src="./audio/Mere Naam Tu - Zero Karaoke with Lyrics AlgoRhythm Studio.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Happy Birthday Song -->
+<audio id="birthday-music" preload="auto">
+    <source src="./audio/sergequadrado-happy-birthday-to-you-classical-94099.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Control Button -->
+<button id="music-toggle"
+        class="music-toggle hidden"
+        aria-label="Toggle music">
+    🎵
+</button>
+
+  <!-- ========== 1. OPENING SCREEN ========== -->
+  <section id="open-screen" class="open-screen">
+    <div class="open-content">
+      <p class="small-text">I made something special for you...</p>
+      <h1 class="script-title">A Surprise For You 🎁</h1>
+      <button id="open-btn" class="btn">Tap to open 💌</button>
+    </div>
+  </section>
+
+  <!-- ========== MAIN SURPRISE (hidden until opened) ========== -->
+  <main id="surprise" class="surprise hidden">
+
+    <!-- ========== 2. HAPPY BIRTHDAY ========== -->
+    <section id="greeting" class="section greeting">
+      <p class="small-text reveal">Today is all about you</p>
+      <h1 class="script-title big reveal">Happy Birthday</h1>
+      <h2 class="her-name script-title reveal">SMITEE 💖</h2>
+      <p class="subtext reveal">Scroll down, there is more waiting for you ↓</p>
+    </section>
+
+    <!-- ========== 3. OUR STORY ========== -->
+    <section id="story" class="section story">
+      <h2 class="section-title script-title reveal">Our Beautiful Journey</h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="date">The day we met</span>
+            <h3>A beautiful beginning</h3>
+            <p>    We first met at Vinayak College, in Ramesh Sir's class.
+    You were a little late that day, and I still remember
+    how beautiful you looked.
+
+    The next day, when we both arrived at Campus 1 for class,
+    neither of us knew that our class was actually at Campus 2.
+    Somehow, we were the only two who didn't know about it.
+
+    That was the first time you spoke to me. You asked,
+    "Where is our class?"
+
+    I was so nervous that I couldn't even look into your eyes
+    while answering, "It's at Campus 2."
+
+    Then we both started walking towards Campus 2, on opposite
+    sides of the road—you on the left and me on the right.
+
+    It was such a simple moment, but somehow, I still
+    remember every little detail of it. 😊</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="date">Our little moments</span>
+            <h3>Memories worth keeping</h3>
+            <p>From random conversations to endless laughter, even the simplest moments with you become special memories. Somehow, an ordinary day feels a little better when you're around.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="date">A special connection</span>
+            <h3>Some bonds are truly special</h3>
+            <p>Not every beautiful connection needs a name. I'm just grateful to have someone like you in my life. No matter where life takes us, I hope our bond always remains this beautiful.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== 4. PHOTO GALLERY ========== -->
+    <section id="gallery" class="section gallery">
+      <h2 class="section-title script-title reveal">A Few Beautiful Memories 📸</h2>
+
+      <div class="slider reveal">
+        <button id="prev-btn" class="slider-btn" aria-label="Previous photo">&#10094;</button>
+
+        <div class="slides" id="slides">
+          <img src="./images/photos/sm.png" alt="Our photo 1" class="slide active">
+          <img src="./images/photos/sm2.png" alt="Our photo 2" class="slide">
+          <img src="./images/photos/sm3.png" alt="Our photo 3" class="slide">
+          <img src="./images/photos/IMG_20230616_105249_811.jpg" alt="Our photo 4" class="slide">
+          <img src="./images/photos/sm4.png" alt="Our photo 4" class="slide">
+          <img src="./images/photos/sm5.png" alt="Our photo 4" class="slide">
+          <img src="./images/photos/sm6.png" alt="Our photo 4" class="slide">
+          <img src="./images/photos/sm7.png" alt="Our photo 4" class="slide">
+          <img src="./images/photos/sm8.jpg" alt="Our photo 4" class="slide">
+        </div>
+
+        <button id="next-btn" class="slider-btn" aria-label="Next photo">&#10095;</button>
+      </div>
+
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- ========== 5. REASONS I LOVE YOU ========== -->
+    <section id="reasons" class="section reasons">
+      <h2 class="section-title script-title reveal">Reasons Why You're Special 💕</h2>
+      <p class="subtext reveal">Tap each card to reveal</p>
+
+      <div class="reasons-grid">
+
+        <div class="flip-card reveal">
+          <div class="flip-inner">
+            <div class="flip-front">Reason 1</div>
+            <div class="flip-back">Your beautiful smile</div>
+          </div>
+        </div>
+
+        <div class="flip-card reveal">
+          <div class="flip-inner">
+            <div class="flip-front">Reason 2</div>
+            <div class="flip-back">The way you care for me</div>
+          </div>
+        </div>
+
+        <div class="flip-card reveal">
+          <div class="flip-inner">
+            <div class="flip-front">Reason 3</div>
+            <div class="flip-back">You make every day better</div>
+          </div>
+        </div>
+
+        <div class="flip-card reveal">
+          <div class="flip-inner">
+            <div class="flip-front">Reason 4</div>
+            <div class="flip-back">Your beautiful and kind heart.</div>
+          </div>
+        </div>
+
+        <div class="flip-card reveal">
+          <div class="flip-inner">
+            <div class="flip-front">Reason 5</div>
+            <div class="flip-back">You understand me like no one else</div>
+          </div>
+        </div>
+
+        <div class="flip-card reveal">
+          <div class="flip-inner">
+            <div class="flip-front">Reason 6</div>
+            <div class="flip-back">Because you are simply you</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== 6. LOVE LETTER ========== -->
+    <section id="letter" class="section letter">
+      <h2 class="section-title script-title reveal">A Letter For You 💌</h2>
+
+      <div class="letter-paper reveal">
+        <p>My dearest <span class="her-name-inline">SMITEE</span>,</p>
+        <p>
+          Sometimes, the most beautiful things in life happen unexpectedly, and meeting you was one of them.
+
+From our very first conversation to all the little moments we've shared, every memory holds a special place in my heart. I don't know if you realize it, but your presence makes ordinary days a little more beautiful.
+
+I'm truly grateful for the friendship we share, the conversations we have, and the smiles you bring into my life.
+
+On your special day, I wish you endless happiness, success, peace, and everything your heart desires. Never stop smiling, because that smile is something truly special.
+
+No matter where life takes us, I hope we always have beautiful memories to look back on and countless new ones to create.
+
+Happy Birthday to someone who makes my world a little brighter just by being herself. 🌸
+        </p>
+        <p>With lots of care and warm wishes,</p>
+        <p class="signature script-title">Forever yours,<br>SUMAN</p>
+      </div>
+    </section>
+
+    <!-- ========== 7. FINAL SURPRISE ========== -->
+    <section id="wish" class="section wish">
+      <h2 class="section-title script-title reveal">Make a Wish 🎂</h2>
+      <p class="subtext reveal">Close your eyes and make a little wish...</p>
+      <p class="subtext reveal">Tap the button to blow out the candles</p>
+
+      <div class="cake reveal" id="cake">
+        <div class="candles">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+      </div>
+
+      <button id="wish-btn" class="btn reveal">Blow out the candles 🌬️</button>
+
+      <div id="final-message" class="final-message hidden">
+        <h2 class="script-title big">May all your wishes come true 💖</h2>
+        <p>May life always give you countless reasons to smile, beautiful moments to cherish, and all the happiness you deserve.</p>
+        <p>And if I could make one wish today, it would be to see you happy, always.</p>
+        <h2 class="script-title big">Stay happy, stay smiling, and never stop being you. 🦋</h2>
+      </div>
+    </section>
+    <section class="favorite-movie reveal">
+
+    <div class="movie-card">
+
+        <div class="movie-info">
+            <span class="movie-icon">🎬</span>
+
+            <div class="movie-text">
+                <h2 class="script-title">
+                    Your Favorite Movie
+                </h2>
+
+                <p>
+                    A little something I remembered about you.
+                </p>
+            </div>
+        </div>
+
+        <a href="https://drive.google.com/file/d/1uH5TKZKC9GUJFXXUnYW8JxFfmGqDzhxS/view?usp=sharing"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="movie-btn">
+            Download Now 🍿 &#8594;
+        </a>
+
+    </div>
+
+</section>
+
+    <footer class="footer">
+      <p>Made with care, a little magic, and countless thoughts of you. ❤️</p>
+    </footer>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/hearts.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/reasons.js"></script>
+  <script src="js/wish.js"></script>
+</body>
+</html>
